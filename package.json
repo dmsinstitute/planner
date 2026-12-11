@@ -1,0 +1,24 @@
+{
+  "name": "dms-planner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DMS Planner — Projects, Tasks, Calendar, Planner, Notes",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @dms/api & npm run dev -w @dms/web",
+    "dev:api": "npm run dev -w @dms/api",
+    "dev:web": "npm run dev -w @dms/web",
+    "dev:ubuntu": "npm run dev -w @dms/ubuntu",
+    "dev:android": "npm run start -w @dms/android",
+    "build": "npm run build -w @dms/shared && npm run build -w @dms/api && npm run build -w @dms/web",
+    "db:seed": "npm run db:seed -w @dms/api",
+    "mcp": "npm run mcp -w @dms/api",
+    "typecheck": "npm run typecheck -w @dms/shared && npm run typecheck -w @dms/api && npm run typecheck -w @dms/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

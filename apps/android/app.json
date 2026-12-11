@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "DMS Planner",
+    "slug": "dms-planner",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1220"
+    },
+    "android": {
+      "package": "org.dmsinstitute.planner",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B1220"
+      },
+      "label": "DMS Planner"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.dmsinstitute.planner"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "00000000-0000-0000-0000-000000000000"
+      }
+    }
+  }
+}

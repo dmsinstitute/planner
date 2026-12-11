@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /privacy/
+Allow: /terms/
+Allow: /login
+
+Disallow: /api/
+Disallow: /auth/google
+Disallow: /auth/local
+Disallow: /auth/me

@@ -1,0 +1,30 @@
+---
+description: Force use of DMS Planner MCP tools for tasks/notes/schedule — never chat-only
+alwaysApply: true
+---
+
+# DMS Planner MCP — use the tools
+
+This repo exposes a Cursor MCP server named **`dms-planner`**. It talks to the live API (`npm run dev:api`).
+
+## Hard rules
+
+1. **Add / create / remember a task or todo** → call MCP tool **`create_task`** with `{ "title": "..." }` **before** you reply. Chat-only acknowledgements without a tool call are wrong.
+2. **List / what's on my plate** → call **`list_tasks`**. Do not invent tasks.
+3. **Mark done / complete** → **`complete_task`** (resolve id via `list_tasks` if needed).
+4. **Schedule / block time** → **`schedule_task`** with ISO `startTime` / `endTime`.
+5. **Long-form knowledge** → **`create_note`**. Short actionable items stay as **`create_task`**.
+6. If tools fail with connection refused → tell the user to run `npm run dev:api`, then retry the tool.
+
+## Do not
+
+- Pretend you added a task without calling `create_task`
+- Edit SQLite or invent task IDs
+- Substitute a markdown checklist in chat for a real Planner task
+- Skip tools because the request “seems small”
+
+## Confirm
+
+After `create_task` succeeds, reply with the returned **id** and **title**.
+
+If unsure of the rules, call **`get_planner_instructions`** first.

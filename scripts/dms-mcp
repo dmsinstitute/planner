@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Quiet stdio launcher for Cursor MCP (stdout = protocol only).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export DMS_API_URL="${DMS_API_URL:-http://127.0.0.1:8787}"
+# Production API: set DMS_API_TOKEN (Settings → API tokens) and DMS_API_URL.
+# Local dev API (npm run dev:api sets DMS_DEV_AUTH=1): DMS_USER_ID is used.
+export DMS_USER_ID="${DMS_USER_ID:-user_dev_local}"
+cd "$ROOT"
+# Prefer local tsx; avoid npm banner on stdout.
+if [[ -x "$ROOT/node_modules/.bin/tsx" ]]; then
+  exec "$ROOT/node_modules/.bin/tsx" "$ROOT/apps/api/src/mcp-stdio.ts"
+fi
+exec npx --no-install tsx "$ROOT/apps/api/src/mcp-stdio.ts"

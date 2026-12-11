@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — DMS Planner</title>
+    <meta
+      name="description"
+      content="Privacy Policy for DMS Planner: Google Sign-In, Calendar sync, and how planner data is stored."
+    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #e8eef5;
+        --muted: #9aa8b8;
+        --accent: #3d9cf0;
+        --bg: #0b0f14;
+        --font: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+        --display: "Bricolage Grotesque", Georgia, serif;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #12202e;
+          --muted: #5a6b7c;
+          --bg: #f4f7fa;
+        }
+      }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+      h1 {
+        font-family: var(--display), Georgia, serif;
+        font-size: clamp(1.6rem, 3.5vw, 2rem);
+        letter-spacing: -0.03em;
+        margin: 0 0 0.35rem;
+      }
+      h2 {
+        font-family: var(--display), Georgia, serif;
+        font-size: 1.15rem;
+        margin: 1.75rem 0 0.5rem;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 1.15rem 0 0.4rem;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      a {
+        color: var(--accent);
+      }
+      .brand a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0 0 1.5rem;
+      }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand"><a href="/">DMS Planner</a></p>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective August 9, 2026</p>
+
+      <p>
+        DMS Planner (“the App”) is a personal planning web application at
+        <a href="https://planner.dmsinstitute.org">https://planner.dmsinstitute.org</a>.
+        This policy explains what information we handle when you use the App,
+        including when you sign in with Google and sync Google Calendar.
+      </p>
+
+      <h2>Who operates this App</h2>
+      <p>
+        The App is operated by DMS Institute for its planners. Privacy or
+        account questions should go to the <strong>User support email</strong>
+        configured on this App’s Google Cloud OAuth consent screen (set by the
+        operator of this deployment).
+      </p>
+
+      <h2>Information we collect</h2>
+      <h3>Account and sign-in</h3>
+      <ul>
+        <li>
+          If you use <strong>Google Sign-In</strong>, we receive your Google
+          account email, display name, profile photo URL, and a stable Google
+          user id (<code>sub</code>), plus OAuth access and refresh tokens so
+          the App can call Google APIs on your behalf.
+        </li>
+        <li>
+          If you use <strong>Local Dev</strong> sign-in (development only), we
+          use a local seed user — not a Google account.
+        </li>
+      </ul>
+
+      <h3>Planner data you create</h3>
+      <p>
+        Content you enter in the App is stored so the product can work —
+        including tasks, notes, projects, folders, planning blocks (scheduled
+        time), reminders, and optional module data (for example flashcards if
+        you enable that module).
+      </p>
+
+      <h3>Google Calendar data</h3>
+      <p>
+        Calendar access is <strong>optional</strong>. Sign-in with Google only
+        uses basic profile scopes. If you choose
+        <strong>Connect Google Calendar</strong> in Settings, the App can:
+      </p>
+      <ul>
+        <li>List calendars you can access and sync event details into the App</li>
+        <li>
+          Create or update events on a dedicated <strong>Planning</strong>
+          calendar used for time blocks you schedule in the App
+        </li>
+      </ul>
+      <p>
+        Synced calendar metadata and events (titles, times, locations, meeting
+        links, recurrence, and related fields returned by Google) may be stored
+        on the App server so Calendar and Planner views work offline of a live
+        Google request.
+      </p>
+
+      <h3>Technical data</h3>
+      <p>
+        The App and hosting stack may process standard request logs (IP address,
+        user agent, timestamps) and browser storage such as your signed-in user
+        id, theme preference, and similar UI settings on this device. We do not
+        sell your personal information.
+      </p>
+
+      <h2>How we use information</h2>
+      <ul>
+        <li>To authenticate you and keep you signed in</li>
+        <li>To provide tasks, calendar, planner, notes, and related features</li>
+        <li>To sync with Google Calendar when you choose to connect it</li>
+        <li>To operate, secure, and troubleshoot the service</li>
+      </ul>
+
+      <h2>Where data is stored</h2>
+      <p>
+        Application data for this deployment is stored in a server-side
+        <strong>SQLite</strong> database on the host that runs
+        <a href="https://planner.dmsinstitute.org">planner.dmsinstitute.org</a>.
+        Google OAuth tokens for your account are stored there so calendar sync
+        can refresh access. Tokens are not published in the client; treat the
+        server and its backups as sensitive.
+      </p>
+
+      <h2>Sharing</h2>
+      <p>
+        We do not sell your data. We share data with Google only as needed for
+        Sign-In and Calendar APIs you authorize. Hosting, DNS, or CDN providers
+        that carry traffic for planner.dmsinstitute.org may process technical
+        connection data as part of delivering the site.
+      </p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>
+          <strong>Disconnect Google access:</strong> open
+          <a href="https://myaccount.google.com/permissions"
+            >Google Account → Third-party access</a
+          >
+          and remove DMS Planner. You can also sign out of the App from the UI.
+        </li>
+        <li>
+          <strong>Stop syncing:</strong> after revoking Google access, the App
+          can no longer refresh Calendar data. Existing copies already stored on
+          the server may remain until deleted (see below).
+        </li>
+        <li>
+          <strong>Deletion:</strong> to request deletion of your App account and
+          associated planner/calendar copies stored by this deployment, contact
+          the operator via the OAuth consent screen User support email. You may
+          also delete or edit calendar data in Google Calendar itself.
+        </li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>
+        The App is not directed at children under 13, and we do not knowingly
+        collect personal information from children under 13.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        We may update this policy as the product changes. The effective date at
+        the top will change when we do. Continued use after an update means you
+        accept the revised policy.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Privacy questions and deletion requests: use the User support email on
+        this App’s Google Cloud OAuth consent screen.
+      </p>
+
+      <footer>
+        <a href="/">Home</a> · <a href="/terms/">Terms of Service</a> ·
+        <a href="/login">Sign in</a>
+      </footer>
+    </main>
+  </body>
+</html>

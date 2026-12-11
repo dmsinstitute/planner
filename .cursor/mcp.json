@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "dms-planner": {
+      "type": "stdio",
+      "command": "./scripts/dms-mcp",
+      "args": [],
+      "env": {
+        "DMS_API_URL": "http://127.0.0.1:8787",
+        "DMS_USER_ID": "user_dev_local"
+      }
+    },
+    "cloudflare": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.cloudflare.com/mcp"]
+    },
+    "cloudflare-docs": {
+      "url": "https://docs.mcp.cloudflare.com/mcp"
+    },
+    "cloudflare-bindings": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bindings.mcp.cloudflare.com/mcp"]
+    },
+    "cloudflare-builds": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://builds.mcp.cloudflare.com/mcp"]
+    },
+    "cloudflare-observability": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://observability.mcp.cloudflare.com/mcp"]
+    }
+  }
+}

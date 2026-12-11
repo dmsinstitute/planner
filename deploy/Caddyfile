@@ -1,0 +1,59 @@
+{
+	auto_https off
+}
+
+(app) {
+	encode gzip
+
+	# Browser security headers for every response.
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin-allow-popups"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://esm.sh; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://esm.sh; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'"
+		-Server
+	}
+
+	handle /api* {
+		header Cache-Control "no-store"
+		reverse_proxy api:8787
+	}
+	# API auth only — /auth/callback is the SPA OAuth landing page (must hit index.html)
+	@apiAuth path /auth/google* /auth/local /auth/login /auth/register /auth/me /auth/logout
+	handle @apiAuth {
+		header Cache-Control "no-store"
+		reverse_proxy api:8787
+	}
+	handle /health {
+		header Cache-Control "no-store"
+		reverse_proxy api:8787
+	}
+
+	# Keep HTML and service-worker responses fresh.
+	@nocache path / /index.html /theme-boot.js /sw.js /sw-*.js /sw-notify.js /registerSW.js /manifest.webmanifest /privacy /privacy/ /terms /terms/ /robots.txt
+	header @nocache Cache-Control "no-cache, no-store, must-revalidate"
+	header @nocache CDN-Cache-Control "no-store"
+
+	# Hashed Vite bundles under /assets/ — long edge+browser cache (free CF bandwidth)
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	header @hashed CDN-Cache-Control "public, max-age=31536000, immutable"
+
+	# Static icons / PWA bits that are not content-hashed — short edge cache
+	@icons path /icon.svg /icon-32.png /icon-192.png /icon-512.png /apple-touch-icon.png /favicon.ico
+	header @icons Cache-Control "public, max-age=86400"
+	header @icons CDN-Cache-Control "public, max-age=86400"
+
+	handle {
+		root * /srv
+		# Prefer real files / directory indexes (static /privacy /terms) before SPA shell
+		try_files {path} {path}/ {path}/index.html /index.html
+		file_server
+	}
+}
+
+:80 {
+	import app
+}

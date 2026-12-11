@@ -1,0 +1,4 @@
+{
+  "launchOnLogin": false,
+  "_comment": "Stub for future Tauri autostart plugin (tauri-plugin-autostart). Wire to Settings when implementing Milestone push/desktop prefs."
+}
